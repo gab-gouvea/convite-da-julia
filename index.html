@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convite da pequenininha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Quicksand:wght@300;400;500;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #fff0f5, #ffe0ec, #ffd6e8, #ffc8e0, #ffd6e8, #ffe0ec, #fff0f5);
+      background-size: 100% 200%;
+      animation: bgShift 12s ease-in-out infinite;
+      overflow-x: hidden;
+      font-family: 'Quicksand', sans-serif;
+      position: relative;
+    }
+
+    @keyframes bgShift {
+      0%, 100% { background-position: 0% 0%; }
+      50% { background-position: 0% 100%; }
+    }
+
+    /* =================== */
+    /* FULL-PAGE DOODLES   */
+    /* =================== */
+    .page-doodles {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .page-doodles svg { overflow: visible; }
+
+    .doodle-draw {
+      stroke-dasharray: 200;
+      stroke-dashoffset: 200;
+      animation: drawIn 2.5s ease-out forwards;
+    }
+
+    @keyframes drawIn { to { stroke-dashoffset: 0; } }
+
+    @keyframes doodleFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(4deg); }
+    }
+
+    /* Glitter dots */
+    .glitter {
+      position: absolute;
+      width: var(--size, 4px);
+      height: var(--size, 4px);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff 0%, rgba(255,182,193,0.8) 50%, transparent 70%);
+      animation: glitterPulse var(--duration) ease-in-out infinite;
+      animation-delay: var(--delay);
+      box-shadow: 0 0 var(--glow, 6px) rgba(255, 105, 180, 0.4);
+    }
+
+    @keyframes glitterPulse {
+      0%, 100% { opacity: 0.1; transform: scale(0.4); }
+      50% { opacity: 1; transform: scale(1.5); }
+    }
+
+    /* Floating hearts */
+    .floating-heart {
+      position: absolute;
+      animation: heartDrift var(--drift-duration) linear infinite;
+      animation-delay: var(--drift-delay);
+      opacity: 0;
+      font-size: var(--heart-size, 16px);
+    }
+
+    @keyframes heartDrift {
+      0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+      5% { opacity: 0.5; }
+      50% { opacity: 0.3; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* =================== */
+    /* MAIN CONTENT        */
+    /* =================== */
+    .content {
+      position: relative;
+      z-index: 10;
+      max-width: 500px;
+      margin: 0 auto;
+      padding: 40px 20px 50px;
+      text-align: center;
+    }
+
+    /* Bow on top */
+    .top-bow {
+      font-size: 48px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 3px 8px rgba(255, 105, 180, 0.3));
+      animation: bowBounce 3s ease-in-out infinite;
+      display: inline-block;
+    }
+
+    @keyframes bowBounce {
+      0%, 100% { transform: rotate(-3deg); }
+      50% { transform: rotate(3deg); }
+    }
+
+    /* Drawn divider */
+    .drawn-divider {
+      margin: 14px auto;
+      display: block;
+    }
+
+    /* Typography */
+    .title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 38px;
+      font-weight: 700;
+      color: #c0386b;
+      line-height: 1.2;
+      animation: fadeIn 1.5s ease-out 0.3s both;
+      text-shadow: 0 2px 8px rgba(255, 105, 180, 0.15);
+    }
+
+    .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 400;
+      color: #b05080;
+      line-height: 1.7;
+      margin: 14px 0;
+      font-style: italic;
+      animation: fadeIn 1.5s ease-out 0.6s both;
+    }
+
+    .subtitle strong {
+      color: #e83e8c;
+      font-style: normal;
+    }
+
+    .date-block {
+      margin: 20px 0;
+      animation: fadeIn 1.5s ease-out 0.9s both;
+    }
+
+    .date-big {
+      font-family: 'Playfair Display', serif;
+      font-size: 68px;
+      font-weight: 700;
+      color: #e83e8c;
+      line-height: 1;
+      text-shadow: 0 3px 12px rgba(255, 105, 180, 0.2);
+    }
+
+    .date-month {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: #d1548e;
+      margin-top: 2px;
+    }
+
+    .date-weekday {
+      font-family: 'Dancing Script', cursive;
+      font-size: 22px;
+      color: #e8789a;
+      margin-top: 2px;
+    }
+
+    .location-section {
+      margin: 20px 0;
+      animation: fadeIn 1.5s ease-out 1.1s both;
+    }
+
+    .location-label {
+      font-family: 'Quicksand', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #c87da5;
+      margin-bottom: 6px;
+    }
+
+    .location-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #c0386b;
+    }
+
+    .location-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-style: italic;
+      color: #c88da5;
+    }
+
+    /* =================== */
+    /* SCATTERED PHOTOS    */
+    /* =================== */
+    .photo-scatter {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      margin: 16px 0;
+      animation: fadeIn 1.5s ease-out 0.5s both;
+    }
+
+    .photo-frame {
+      position: absolute;
+      background: #fff;
+      padding: 6px 6px 22px 6px;
+      box-shadow: 2px 3px 14px rgba(255, 105, 180, 0.15), 0 0 20px rgba(255, 105, 180, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .photo-frame:hover {
+      z-index: 5 !important;
+      transform: scale(1.08) !important;
+      box-shadow: 4px 6px 25px rgba(255, 105, 180, 0.3), 0 0 30px rgba(255, 105, 180, 0.15);
+    }
+
+    .photo-frame.center-photo:hover {
+      transform: translateX(-50%) scale(1.08) !important;
+    }
+
+    .photo-frame .img-wrap {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* SVG accessory overlay - sits inside img-wrap, over the image */
+    .accessory {
+      position: absolute;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .photo-frame .caption {
+      font-family: 'Dancing Script', cursive;
+      font-size: 11px;
+      color: #c0386b;
+      text-align: center;
+      margin-top: 3px;
+    }
+
+    .photo-label {
+      font-family: 'Dancing Script', cursive;
+      font-size: 15px;
+      color: #d1548e;
+      margin-top: 6px;
+      animation: fadeIn 1.5s ease-out 0.7s both;
+    }
+
+    .footer-msg {
+      font-family: 'Dancing Script', cursive;
+      font-size: 16px;
+      color: #d1769e;
+      margin-top: 18px;
+      animation: fadeIn 1.5s ease-out 1.6s both;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(8px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cursor trail */
+    .trail-dot {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #ff69b4;
+      box-shadow: 0 0 6px rgba(255, 105, 180, 0.5);
+      animation: dotFade 0.6s ease-out forwards;
+    }
+
+    @keyframes dotFade {
+      0% { opacity: 1; transform: scale(1); }
+      100% { opacity: 0; transform: scale(0); }
+    }
+
+    .trail-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: heartUp 1s ease-out forwards;
+    }
+
+    @keyframes heartUp {
+      0% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-30px) scale(0.3); }
+    }
+
+    /* =================== */
+    /* MOBILE RESPONSIVE   */
+    /* =================== */
+    @media (max-width: 520px) {
+      .content {
+        padding: 30px 14px 40px;
+      }
+
+      .top-bow { font-size: 38px; }
+
+      .title { font-size: 30px; }
+
+      .subtitle { font-size: 15px; }
+
+      .date-big { font-size: 54px; }
+      .date-month { font-size: 12px; letter-spacing: 4px; }
+      .date-weekday { font-size: 18px; }
+
+      .location-name { font-size: 22px; }
+      .location-sub { font-size: 13px; }
+
+      .drawn-divider { width: 140px !important; }
+
+      .photo-scatter {
+        height: 340px;
+      }
+
+      /* Top row */
+      .photo-scatter .photo-frame:nth-child(1) {
+        width: 115px !important; height: 130px !important;
+      }
+      .photo-scatter .photo-frame:nth-child(2) {
+        width: 140px !important; height: 160px !important;
+      }
+      .photo-scatter .photo-frame:nth-child(3) {
+        width: 110px !important; height: 125px !important;
+      }
+
+      /* Bottom row */
+      .photo-scatter .photo-frame:nth-child(5) {
+        width: 108px !important; height: 120px !important;
+      }
+      .photo-scatter .photo-frame:nth-child(6) {
+        width: 105px !important; height: 118px !important;
+      }
+      .photo-scatter .photo-frame:nth-child(7) {
+        width: 110px !important; height: 122px !important;
+      }
+
+      .photo-frame .caption { font-size: 9px; }
+      .photo-frame { padding: 4px 4px 18px 4px; }
+    }
+
+    @media (max-width: 380px) {
+      .title { font-size: 26px; }
+      .date-big { font-size: 46px; }
+
+      .photo-scatter { height: 300px; }
+
+      .photo-scatter .photo-frame:nth-child(1) {
+        width: 100px !important; height: 115px !important;
+      }
+      .photo-scatter .photo-frame:nth-child(2) {
+        width: 125px !important; height: 142px !important;
+      }
+      .photo-scatter .photo-frame:nth-child(3) {
+        width: 95px !important; height: 110px !important;
+      }
+      .photo-scatter .photo-frame:nth-child(5) {
+        width: 95px !important; height: 108px !important;
+      }
+      .photo-scatter .photo-frame:nth-child(6) {
+        width: 92px !important; height: 105px !important;
+      }
+      .photo-scatter .photo-frame:nth-child(7) {
+        width: 95px !important; height: 108px !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ======================== -->
+  <!-- FULL PAGE DOODLE LAYER  -->
+  <!-- ======================== -->
+  <div class="page-doodles" id="pageDoodles">
+
+    <!-- Left side doodles -->
+    <!-- Drawn bow - left side -->
+    <svg style="position:absolute;top:12%;left:2%;width:50px;height:40px;" viewBox="0 0 50 40">
+      <path d="M25,20 Q15,5 5,15 Q0,20 10,22 L25,20 L40,22 Q50,20 45,15 Q35,5 25,20Z" fill="none" stroke="#e83e8c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="doodle-draw"/>
+      <line x1="25" y1="20" x2="20" y2="35" stroke="#e83e8c" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="25" y1="20" x2="30" y2="35" stroke="#e83e8c" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Drawn star - left -->
+    <svg style="position:absolute;top:35%;left:3%;width:30px;height:30px;" viewBox="0 0 30 30">
+      <path d="M15,2 L18,11 L28,11 L20,17 L23,27 L15,21 L7,27 L10,17 L2,11 L12,11 Z" fill="none" stroke="#ff69b4" stroke-width="1.8" stroke-linejoin="round" class="doodle-draw" style="animation-delay:0.5s"/>
+    </svg>
+
+    <!-- Drawn heart - left bottom -->
+    <svg style="position:absolute;top:60%;left:1%;width:40px;height:40px;" viewBox="0 0 40 40">
+      <path d="M20,35 C20,35 4,25 4,14 C4,8 9,4 14,8 L20,14 L26,8 C31,4 36,8 36,14 C36,25 20,35 20,35Z" fill="none" stroke="#ff91c8" stroke-width="2" stroke-linecap="round" class="doodle-draw" style="animation-delay:1s"/>
+    </svg>
+
+    <!-- Squiggle - left -->
+    <svg style="position:absolute;top:80%;left:2%;width:35px;height:60px;" viewBox="0 0 35 60">
+      <path d="M5,5 Q25,15 10,25 Q-5,35 15,45 Q30,52 10,58" fill="none" stroke="#e83e8c" stroke-width="1.5" stroke-linecap="round" class="doodle-draw" style="animation-delay:1.5s"/>
+    </svg>
+
+    <!-- Right side doodles -->
+    <!-- Drawn flower - right -->
+    <svg style="position:absolute;top:8%;right:2%;width:45px;height:45px;" viewBox="0 0 45 45">
+      <circle cx="22" cy="22" r="5" fill="none" stroke="#e83e8c" stroke-width="1.5"/>
+      <ellipse cx="22" cy="10" rx="4" ry="7" fill="none" stroke="#ff69b4" stroke-width="1.3" transform="rotate(0,22,22)"/>
+      <ellipse cx="22" cy="10" rx="4" ry="7" fill="none" stroke="#ff91c8" stroke-width="1.3" transform="rotate(72,22,22)"/>
+      <ellipse cx="22" cy="10" rx="4" ry="7" fill="none" stroke="#ff69b4" stroke-width="1.3" transform="rotate(144,22,22)"/>
+      <ellipse cx="22" cy="10" rx="4" ry="7" fill="none" stroke="#ff91c8" stroke-width="1.3" transform="rotate(216,22,22)"/>
+      <ellipse cx="22" cy="10" rx="4" ry="7" fill="none" stroke="#ff69b4" stroke-width="1.3" transform="rotate(288,22,22)"/>
+    </svg>
+
+    <!-- Drawn bow - right -->
+    <svg style="position:absolute;top:30%;right:1%;width:45px;height:35px;" viewBox="0 0 50 40">
+      <path d="M25,20 Q15,5 5,15 Q0,20 10,22 L25,20 L40,22 Q50,20 45,15 Q35,5 25,20Z" fill="none" stroke="#ff69b4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="doodle-draw" style="animation-delay:0.8s"/>
+      <line x1="25" y1="20" x2="20" y2="35" stroke="#ff69b4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="25" y1="20" x2="30" y2="35" stroke="#ff69b4" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Stars cluster - right -->
+    <svg style="position:absolute;top:55%;right:3%;width:35px;height:50px;" viewBox="0 0 35 50">
+      <path d="M10,5 L12,10 L17,10 L13,14 L14,19 L10,16 L6,19 L7,14 L3,10 L8,10 Z" fill="none" stroke="#e83e8c" stroke-width="1.3" class="doodle-draw" style="animation-delay:0.3s"/>
+      <path d="M22,25 L24,30 L29,30 L25,34 L26,39 L22,36 L18,39 L19,34 L15,30 L20,30 Z" fill="none" stroke="#ff91c8" stroke-width="1.3" class="doodle-draw" style="animation-delay:0.9s"/>
+    </svg>
+
+    <!-- Heart - right bottom -->
+    <svg style="position:absolute;top:78%;right:2%;width:35px;height:35px;" viewBox="0 0 35 35">
+      <path d="M17,30 C17,30 3,22 3,12 C3,7 7,3 12,7 L17,12 L22,7 C27,3 32,7 32,12 C32,22 17,30 17,30Z" fill="none" stroke="#c0386b" stroke-width="2" stroke-linecap="round" class="doodle-draw" style="animation-delay:1.2s"/>
+    </svg>
+
+    <!-- Sparkle cross - scattered -->
+    <svg style="position:absolute;top:45%;left:8%;width:20px;height:20px;" viewBox="0 0 20 20">
+      <line x1="10" y1="2" x2="10" y2="18" stroke="#ff69b4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="2" y1="10" x2="18" y2="10" stroke="#ff69b4" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+
+    <svg style="position:absolute;top:20%;right:10%;width:15px;height:15px;" viewBox="0 0 20 20">
+      <line x1="10" y1="2" x2="10" y2="18" stroke="#ff91c8" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="2" y1="10" x2="18" y2="10" stroke="#ff91c8" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+
+    <svg style="position:absolute;top:70%;left:10%;width:18px;height:18px;" viewBox="0 0 20 20">
+      <line x1="10" y1="2" x2="10" y2="18" stroke="#e83e8c" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="2" y1="10" x2="18" y2="10" stroke="#e83e8c" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+
+    <svg style="position:absolute;top:90%;right:8%;width:16px;height:16px;" viewBox="0 0 20 20">
+      <line x1="10" y1="2" x2="10" y2="18" stroke="#ff69b4" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="2" y1="10" x2="18" y2="10" stroke="#ff69b4" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Wavy line bottom -->
+    <svg style="position:absolute;bottom:3%;left:5%;width:90%;height:15px;" viewBox="0 0 300 15">
+      <path d="M0,7 Q15,2 30,7 Q45,12 60,7 Q75,2 90,7 Q105,12 120,7 Q135,2 150,7 Q165,12 180,7 Q195,2 210,7 Q225,12 240,7 Q255,2 270,7 Q285,12 300,7" fill="none" stroke="#ffb6c9" stroke-width="1.5" stroke-linecap="round" class="doodle-draw" style="animation-delay:2s"/>
+    </svg>
+  </div>
+
+  <!-- ======================== -->
+  <!-- MAIN CONTENT            -->
+  <!-- ======================== -->
+  <div class="content">
+
+    <div class="top-bow">&#x1F380;</div>
+
+    <!-- Drawn divider instead of emojis -->
+    <svg class="drawn-divider" width="200" height="20" viewBox="0 0 200 20">
+      <path d="M10,10 Q50,2 100,10 Q150,18 190,10" fill="none" stroke="#ffb6c9" stroke-width="1.5" stroke-linecap="round" class="doodle-draw"/>
+      <path d="M90,10 L95,5 L100,10 L95,15 Z" fill="none" stroke="#e83e8c" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+
+    <h1 class="title">A aniversariante convida</h1>
+
+    <!-- ======================== -->
+    <!-- SCATTERED PHOTOS        -->
+    <!-- ======================== -->
+    <div class="photo-scatter">
+
+      <!-- Row 1: top photos -->
+      <!-- Left -->
+      <div class="photo-frame" style="width:145px;height:160px;top:0;left:0;transform:rotate(-6deg);z-index:2;">
+        <div class="img-wrap">
+          <img src="foto6.jpeg" alt="">
+        </div>
+        <div class="caption">lindona</div>
+      </div>
+
+      <!-- Center (main, bigger) -->
+      <div class="photo-frame center-photo" style="width:175px;height:195px;top:0;left:50%;transform:translateX(-50%) rotate(2deg);z-index:3;">
+        <div class="img-wrap">
+          <img src="foto1.jpeg" alt="" style="object-position: 55% center;">
+        </div>
+        <div class="caption">a aniversariante!</div>
+      </div>
+
+      <!-- Right -->
+      <div class="photo-frame" style="width:140px;height:155px;top:5px;right:0;transform:rotate(5deg);z-index:2;">
+        <div class="img-wrap">
+          <img src="foto5.jpeg" alt="" style="object-position: 60% 20%;">
+        </div>
+        <div class="caption">fofinha</div>
+      </div>
+
+      <!-- Doodle heart between rows -->
+      <svg style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:24px;height:24px;z-index:4;pointer-events:none;" viewBox="0 0 30 30">
+        <path d="M15,26 C15,26 3,18 3,10 C3,5 7,2 11,5 L15,9 L19,5 C23,2 27,5 27,10 C27,18 15,26 15,26Z" fill="none" stroke="#e83e8c" stroke-width="2" stroke-linecap="round" class="doodle-draw" style="animation-delay:0.8s"/>
+      </svg>
+
+      <!-- Row 2: bottom photos -->
+      <!-- Left -->
+      <div class="photo-frame" style="width:135px;height:150px;bottom:0;left:8px;transform:rotate(4deg);z-index:1;">
+        <div class="img-wrap">
+          <img src="foto2.jpeg" alt="" style="object-position: center top;">
+        </div>
+        <div class="caption">princesa</div>
+      </div>
+
+      <!-- Center -->
+      <div class="photo-frame center-photo" style="width:130px;height:148px;bottom:0;left:50%;transform:translateX(-50%) rotate(-3deg);z-index:2;">
+        <div class="img-wrap">
+          <img src="foto4.jpeg" alt="" style="object-position: center 30%;">
+        </div>
+        <div class="caption">gatinha</div>
+      </div>
+
+      <!-- Right -->
+      <div class="photo-frame" style="width:138px;height:152px;bottom:5px;right:5px;transform:rotate(-4deg);z-index:1;">
+        <div class="img-wrap">
+          <img src="foto3.jpeg" alt="" style="object-position: center 25%;">
+        </div>
+        <div class="caption">bebê francês</div>
+      </div>
+
+    </div>
+
+    <p class="subtitle">
+      Para celebrar seus <strong>24 aninhos</strong><br>
+      com um hamb&uacute;rguer &agrave; altura!<br>
+      Uma noite entre amigas e boyfriends
+    </p>
+
+    <!-- Drawn divider -->
+    <svg class="drawn-divider" width="160" height="15" viewBox="0 0 160 15">
+      <path d="M5,7 Q40,2 80,7 Q120,12 155,7" fill="none" stroke="#ffb6c9" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M72,7 L77,2 L82,7 L77,12 Z" fill="none" stroke="#e83e8c" stroke-width="1.3" stroke-linejoin="round"/>
+    </svg>
+
+    <div class="date-block">
+      <div class="date-big">20</div>
+      <div class="date-month">Mar&ccedil;o 2026</div>
+      <div class="date-weekday">sexta-feira</div>
+      <div class="date-weekday"> 19h30 ou quando a fila andar</div>
+    </div>
+
+    <!-- Drawn divider -->
+    <svg class="drawn-divider" width="120" height="25" viewBox="0 0 120 25">
+      <path d="M10,12 Q60,3 110,12" fill="none" stroke="#ffb6c9" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- Mini bow -->
+      <path d="M60,12 Q52,3 46,9 Q44,12 52,13 L60,12 L68,13 Q76,12 74,9 Q68,3 60,12Z" fill="none" stroke="#e83e8c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <div class="location-section">
+      <div class="location-label">local</div>
+      <div class="location-name">Holy Burguer</div>
+      <div class="location-sub">dizem que &eacute; o melhor hamb&uacute;rguer da cidade</div>
+    </div>
+
+    <!-- Drawn divider -->
+    <svg class="drawn-divider" width="160" height="15" viewBox="0 0 160 15">
+      <path d="M5,7 Q40,12 80,7 Q120,2 155,7" fill="none" stroke="#ffb6c9" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Mini heart -->
+      <path d="M77,7 C77,7 73,4 73,2 C73,0 75,-1 77,1 L79,3 L81,1 C83,-1 85,0 85,2 C85,4 81,7 79,7Z" fill="none" stroke="#e83e8c" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+
+    <p class="footer-msg">ela espera voc&ecirc; com muito carinho</p>
+  </div>
+
+  <script>
+    const doodleLayer = document.getElementById('pageDoodles');
+
+    // Glitter particles - LOTS of sparkle
+    for (let i = 0; i < 150; i++) {
+      const g = document.createElement('div');
+      g.className = 'glitter';
+      g.style.left = Math.random() * 100 + '%';
+      g.style.top = Math.random() * 100 + '%';
+      g.style.setProperty('--size', (2 + Math.random() * 6) + 'px');
+      g.style.setProperty('--duration', (1 + Math.random() * 2.5) + 's');
+      g.style.setProperty('--delay', Math.random() * 5 + 's');
+      g.style.setProperty('--glow', (4 + Math.random() * 10) + 'px');
+      const colors = [
+        'radial-gradient(circle, #fff 0%, rgba(255,182,193,0.9) 50%, transparent 70%)',
+        'radial-gradient(circle, #fff 0%, rgba(255,105,180,0.7) 50%, transparent 70%)',
+        'radial-gradient(circle, #fff 0%, rgba(255,215,0,0.5) 50%, transparent 70%)',
+        'radial-gradient(circle, #fff 0%, rgba(255,255,255,0.9) 40%, transparent 70%)',
+      ];
+      g.style.background = colors[Math.floor(Math.random() * colors.length)];
+      doodleLayer.appendChild(g);
+    }
+
+    // Floating hearts - more of them
+    const hearts = ['\u2764\uFE0F', '\uD83D\uDC96', '\u2661', '\uD83E\uDE77', '\u2728', '\uD83C\uDF1F'];
+    for (let i = 0; i < 18; i++) {
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+      h.style.left = Math.random() * 100 + '%';
+      h.style.setProperty('--drift-duration', (10 + Math.random() * 12) + 's');
+      h.style.setProperty('--drift-delay', Math.random() * 10 + 's');
+      h.style.setProperty('--heart-size', (12 + Math.random() * 16) + 'px');
+      doodleLayer.appendChild(h);
+    }
+
+    // Dynamic SVG doodles scattered across background
+    function createSvgDoodle(type) {
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      const size = 18 + Math.random() * 22;
+      svg.setAttribute('viewBox', '0 0 40 40');
+      svg.style.cssText = `position:absolute;width:${size}px;height:${size}px;top:${Math.random()*100}%;left:${Math.random()*100}%;opacity:${0.25+Math.random()*0.35};pointer-events:none;`;
+      const colors = ['#ff69b4','#e83e8c','#ff91c8','#ffb6c9','#c0386b','#d1548e'];
+      const color = colors[Math.floor(Math.random()*colors.length)];
+      const path = document.createElementNS(ns, 'path');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', color);
+      path.setAttribute('stroke-width', '1.8');
+      path.setAttribute('stroke-linecap', 'round');
+      path.setAttribute('stroke-linejoin', 'round');
+      if (type === 'heart') {
+        path.setAttribute('d', 'M20,35 C20,35 4,25 4,14 C4,8 9,4 14,8 L20,14 L26,8 C31,4 36,8 36,14 C36,25 20,35 20,35Z');
+      } else if (type === 'star') {
+        path.setAttribute('d', 'M20,3 L23,15 L35,15 L25,22 L29,34 L20,27 L11,34 L15,22 L5,15 L17,15 Z');
+      } else if (type === 'bow') {
+        path.setAttribute('d', 'M20,20 Q12,5 4,14 Q0,18 8,20 L20,20 L32,20 Q40,18 36,14 Q28,5 20,20Z');
+        const l1 = document.createElementNS(ns, 'line');
+        l1.setAttribute('x1','20'); l1.setAttribute('y1','20'); l1.setAttribute('x2','16'); l1.setAttribute('y2','32');
+        l1.setAttribute('stroke', color); l1.setAttribute('stroke-width','1.5'); l1.setAttribute('stroke-linecap','round');
+        svg.appendChild(l1);
+        const l2 = document.createElementNS(ns, 'line');
+        l2.setAttribute('x1','20'); l2.setAttribute('y1','20'); l2.setAttribute('x2','24'); l2.setAttribute('y2','32');
+        l2.setAttribute('stroke', color); l2.setAttribute('stroke-width','1.5'); l2.setAttribute('stroke-linecap','round');
+        svg.appendChild(l2);
+      } else if (type === 'flower') {
+        path.setAttribute('d', 'M20,20 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0');
+        for (let a = 0; a < 360; a += 72) {
+          const petal = document.createElementNS(ns, 'ellipse');
+          petal.setAttribute('cx','20'); petal.setAttribute('cy','11');
+          petal.setAttribute('rx','3.5'); petal.setAttribute('ry','6');
+          petal.setAttribute('fill','none'); petal.setAttribute('stroke', color);
+          petal.setAttribute('stroke-width','1.3');
+          petal.setAttribute('transform', `rotate(${a},20,20)`);
+          svg.appendChild(petal);
+        }
+      } else if (type === 'diamond') {
+        path.setAttribute('d', 'M20,5 L30,20 L20,35 L10,20 Z');
+        path.setAttribute('stroke-width', '1.5');
+      }
+      svg.appendChild(path);
+      // gentle float animation
+      svg.style.animation = `doodleFloat ${4+Math.random()*4}s ease-in-out infinite`;
+      svg.style.animationDelay = `${Math.random()*5}s`;
+      return svg;
+    }
+    const doodleTypes = ['heart','heart','heart','star','bow','flower','diamond','heart','star'];
+    for (let i = 0; i < 35; i++) {
+      const type = doodleTypes[Math.floor(Math.random() * doodleTypes.length)];
+      doodleLayer.appendChild(createSvgDoodle(type));
+    }
+
+    // Cursor trail
+    let lastTrailTime = 0;
+    let trailCount = 0;
+    document.addEventListener('mousemove', (e) => {
+      const now = Date.now();
+      if (now - lastTrailTime < 50) return;
+      lastTrailTime = now;
+      trailCount++;
+
+      if (trailCount % 5 === 0) {
+        const h = document.createElement('div');
+        h.className = 'trail-heart';
+        h.textContent = '\u2764';
+        h.style.left = (e.clientX - 5) + 'px';
+        h.style.top = (e.clientY - 5) + 'px';
+        h.style.color = '#ff69b4';
+        h.style.fontSize = '10px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1000);
+      } else {
+        const d = document.createElement('div');
+        d.className = 'trail-dot';
+        d.style.left = (e.clientX - 2.5 + (Math.random() * 6 - 3)) + 'px';
+        d.style.top = (e.clientY - 2.5) + 'px';
+        d.style.background = `hsl(${330 + Math.random() * 30}, 80%, ${60 + Math.random() * 25}%)`;
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 600);
+      }
+    });
+
+  </script>
+</body>
+</html>
